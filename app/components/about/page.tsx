@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { BentoDashboard } from "../BentoDashboard";
 import { Experience } from "../Experience";
 import { Tooltip } from "@nextui-org/tooltip";
-import { techonologyIconList, whoAmIData } from "@/app/utils";
+import { techonologyIconList, whoAmIData, contactData } from "@/app/utils";
 import IconComponent from "../ui/IconComponent";
 import { iconType } from "@/app/types";
 
 export default function About() {
   const { whoAmI, quote } = whoAmIData;
+  const { email, github, linkedIn } = contactData;
 
   const skillGroups = [
     {
@@ -42,93 +44,97 @@ export default function About() {
   ];
 
   return (
-    <div className="flex flex-col gap-12 w-full">
-      {/* 1. Bento Dashboard Matching Reference Design */}
+    <div className="flex flex-col w-full">
       <BentoDashboard />
 
-      {/* 2. Professional Experience & Systems Timeline */}
       <Experience />
 
-      {/* 3. Categorized Technical Stack in Cream Bento Palette */}
-      <section className="flex flex-col gap-6 py-4">
-        <div className="flex flex-col gap-2">
-          <div className="inline-flex items-center gap-2 text-[#A2AB73] font-bold text-xs uppercase tracking-widest">
-            <span>Stack &amp; Capabilities</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#141416] tracking-normal">
+      {/* Skills */}
+      <section className="border-t border-[#D9DEE6] py-12 flex flex-col gap-8">
+        <div>
+          <p className="text-sm font-semibold text-[#5A6377]">Stack &amp; Capabilities</p>
+          <h2 className="font-display mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">
             Skills &amp; Technologies
           </h2>
-          <p className="text-[#141416]/75 text-sm sm:text-base max-w-2xl font-medium leading-relaxed">
+          <p className="mt-3 text-base text-[#5A6377] max-w-[60ch] leading-relaxed">
             Core technologies and distributed engines utilized across production workflows.
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[#F9F0E0] text-[#141416] p-7 sm:p-9 shadow-xl border border-[#FFF7EB]/60 bento-poppy flex flex-col gap-8">
-          {/* Interactive Icon Grid */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 py-3 border-b border-[#141416]/10">
-            {techonologyIconList.map(({ name, icon }: iconType) => (
-              <Tooltip
-                key={`technology-item-${name}`}
-                content={name}
-                placement="top"
-                className="bg-[#141416] text-[#FFF7EB] text-xs font-bold px-3 py-1 rounded-lg shadow-xl"
-              >
-                <div className="p-3.5 rounded-2xl bg-white border border-[#141416]/15 hover:border-[#CC3A63] hover:shadow-lg bento-btn-poppy cursor-pointer flex items-center justify-center shadow-xs">
-                  <IconComponent icon={icon} />
-                </div>
-              </Tooltip>
-            ))}
-          </div>
-
-          {/* Categorized Matrix */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {skillGroups.map((group, gIdx) => (
+        <div className="flex flex-wrap items-center gap-3">
+          {techonologyIconList.map(({ name, icon }: iconType) => (
+            <Tooltip
+              key={`technology-item-${name}`}
+              content={name}
+              placement="top"
+              className="bg-[#1A2133] text-white text-xs font-semibold px-3 py-1 rounded-md"
+            >
               <div
-                key={`group-${gIdx}`}
-                className="flex flex-col gap-2.5 p-5 rounded-2xl bg-[#141416]/5 border border-[#141416]/10 bento-poppy"
+                tabIndex={0}
+                aria-label={name}
+                className="p-3 rounded-xl bg-white ring-1 ring-[#D9DEE6] hover:ring-[#2D4FD6] transition-shadow flex items-center justify-center"
               >
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#CC3A63]">
-                  {group.category}
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.skills.map((skill, sIdx) => (
-                    <span
-                      key={`skill-${sIdx}`}
-                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FFF7EB] text-[#141416] border border-[#141416]/15 shadow-xs"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <IconComponent icon={icon} />
               </div>
-            ))}
-          </div>
+            </Tooltip>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7">
+          {skillGroups.map((group, gIdx) => (
+            <div key={`group-${gIdx}`} className="border-t border-[#D9DEE6] pt-4">
+              <h3 className="font-display text-lg font-semibold">{group.category}</h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {group.skills.map((skill, sIdx) => (
+                  <span key={`skill-${sIdx}`} className="px-2.5 py-1 rounded-md bg-white ring-1 ring-[#D9DEE6] text-sm">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* 4. Engineering Philosophy & Bio */}
-      <section className="flex flex-col gap-6 py-4 mb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-[#F9F0E0] text-[#141416] p-7 sm:p-9 shadow-xl border border-[#FFF7EB]/60 bento-poppy flex flex-col gap-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#A2AB73]">
-              Engineering Mindset
-            </span>
-            <h3 className="text-2xl font-black text-[#141416] tracking-tight">
-              High Ownership, Rigorous Validation &amp; End-to-End Systems
-            </h3>
-            <p className="text-sm font-medium text-[#141416]/80 leading-relaxed mt-2">
-              {whoAmI}
-            </p>
-          </div>
+      {/* Engineering mindset */}
+      <section className="border-t border-[#D9DEE6] py-12 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16">
+        <div>
+          <p className="text-sm font-semibold text-[#5A6377]">Engineering Mindset</p>
+          <h2 className="font-display mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+            High Ownership, Rigorous Validation &amp; End-to-End Systems
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#5A6377] max-w-[64ch]">{whoAmI}</p>
+        </div>
+        <figure className="self-center border-l-4 border-[#2D4FD6] pl-6">
+          <figcaption className="text-sm font-semibold text-[#5A6377]">Core Principle</figcaption>
+          <blockquote className="font-display mt-2 text-2xl sm:text-[28px] font-medium leading-snug">
+            &ldquo;{quote}&rdquo;
+          </blockquote>
+        </figure>
+      </section>
 
-          <div className="rounded-3xl bg-[#A2AB73]/20 text-[#141416] p-7 sm:p-9 shadow-xl border border-[#A2AB73]/40 bento-poppy flex flex-col justify-center gap-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#CC3A63]">
-              Core Principle
-            </span>
-            <blockquote className="text-xl sm:text-2xl font-black text-[#141416] italic leading-snug">
-              &ldquo;{quote}&rdquo;
-            </blockquote>
-          </div>
+      {/* Contact */}
+      <section className="rounded-[28px] bg-[#1A2133] text-white px-7 py-10 sm:px-12 sm:py-14 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div>
+          <p className="text-sm font-semibold text-white/60">Have a question?</p>
+          <Link
+            href="/contact"
+            className="font-display mt-2 inline-block text-5xl sm:text-7xl font-bold tracking-tight hover:text-[#AFC0FF] transition-colors"
+            style={{ fontVariationSettings: '"wdth" 75' }}
+          >
+            Contact Me
+          </Link>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
+          <a href={`mailto:${email}?subject=Opportunity Inquiry`} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            Email
+          </a>
+          <a href={github} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            GitHub
+          </a>
+          <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            LinkedIn
+          </a>
         </div>
       </section>
     </div>

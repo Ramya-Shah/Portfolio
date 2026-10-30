@@ -42,54 +42,42 @@ export default function Projects() {
       : ProjectList.filter((project) => project.category === selectedCategory);
 
   return (
-    <section className="p-4 sm:p-6 pb-20 max-w-6xl m-auto flex flex-col gap-10">
-      {/* Page Header */}
-      <div className="flex flex-col gap-2">
-        <div className="inline-flex items-center gap-2 text-[#A2AB73] font-bold text-xs uppercase tracking-widest">
-          <span>Engineering Catalog</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-[#141416] tracking-tight">
+    <section className="px-4 sm:px-6 pt-10 pb-20 max-w-6xl m-auto flex flex-col gap-10">
+      <div>
+        <p className="text-sm font-semibold text-[#5A6377]">Engineering Catalog</p>
+        <h1 className="font-display mt-2 text-4xl sm:text-6xl font-bold tracking-tight" style={{ fontVariationSettings: '"wdth" 75' }}>
           Featured Systems &amp; Projects
         </h1>
-        <p className="text-[#141416]/75 text-sm sm:text-base max-w-2xl font-medium">
+        <p className="mt-3 text-base sm:text-[17px] text-[#5A6377] max-w-[60ch] leading-relaxed">
           High-throughput engines, telemetry SDKs, live AI products with payments, and AI agent architectures.
         </p>
       </div>
 
-      {/* Filter Category Tabs in Poppy Bento Style */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#F9F0E0] border border-[#141416]/10 w-fit shadow-md">
+      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
         {categories.map((cat) => {
           const isActive = selectedCategory === cat.key;
           return (
             <button
               key={`cat-${cat.key}`}
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setSelectedCategory(cat.key)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bento-btn-poppy flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors flex items-center gap-2 ${
                 isActive
-                  ? "bg-[#141416] text-[#FFF7EB] shadow-md"
-                  : "text-[#141416]/70 hover:text-[#141416] hover:bg-[#141416]/5"
+                  ? "bg-[#1A2133] text-white"
+                  : "bg-white ring-1 ring-[#D9DEE6] text-[#1A2133]/80 hover:ring-[#2D4FD6] hover:text-[#2D4FD6]"
               }`}
             >
               <span>{cat.label}</span>
-              <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-                  isActive ? "bg-[#CC3A63] text-white" : "bg-[#141416]/10 text-[#141416]/70"
-                }`}
-              >
-                {cat.count}
-              </span>
+              <span className={isActive ? "text-white/60" : "text-[#5A6377]"}>{cat.count}</span>
             </button>
           );
         })}
       </div>
 
-      {/* 2-Column Responsive Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 w-full">
         {filteredProjects.map((project: ProjectType) => (
-          <Project
-            key={`project-item-${project.title}`}
-            {...project}
-          />
+          <Project key={`project-item-${project.title}`} {...project} />
         ))}
       </div>
     </section>

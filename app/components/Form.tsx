@@ -95,8 +95,8 @@ export const Form = () => {
       className="flex flex-col gap-4"
       onSubmit={(e) => handleSubmit(e)}
     >
-      <h2 className="text-2xl sm:text-3xl font-black text-[#141416] tracking-tight">Send a Message</h2>
-      <p className="text-sm font-medium text-[#141416]/70">
+      <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">Send a Message</h2>
+      <p className="text-sm text-[#5A6377]">
         You can also get in touch directly through this form below.
       </p>
       <Input
@@ -109,10 +109,10 @@ export const Form = () => {
         onChange={(e) => setName(e.target.value)}
         errorMessage={isInvalidName ? "Please enter your name" : ""}
         classNames={{
-          inputWrapper: `bg-white/90 border ${isInvalidName ? "border-[#CC3A63] ring-1 ring-[#CC3A63]" : "border-[#141416]/15 hover:border-[#CC3A63] focus-within:border-[#CC3A63]"} text-[#141416] shadow-xs transition-colors`,
-          label: "text-[#141416]/80 font-bold",
-          input: "text-[#141416] font-medium",
-          errorMessage: "text-[#CC3A63] text-xs font-bold mt-1",
+          inputWrapper: `bg-[#F4F6F8] border ${isInvalidName ? "border-[#C2352B] ring-1 ring-[#C2352B]" : "border-[#1A2133]/15 hover:border-[#2D4FD6] focus-within:border-[#2D4FD6]"} text-[#1A2133] shadow-xs transition-colors`,
+          label: "text-[#1A2133]/80 font-semibold",
+          input: "text-[#1A2133] font-medium",
+          errorMessage: "text-[#C2352B] text-xs font-semibold mt-1",
         }}
       />
       <Input
@@ -126,10 +126,10 @@ export const Form = () => {
         onChange={(e) => setEmail(e.target.value)}
         errorMessage={isInvalidEmail ? (email.trim() === "" ? "Please enter your email" : "Please enter a valid email address") : ""}
         classNames={{
-          inputWrapper: `bg-white/90 border ${isInvalidEmail ? "border-[#CC3A63] ring-1 ring-[#CC3A63]" : "border-[#141416]/15 hover:border-[#CC3A63] focus-within:border-[#CC3A63]"} text-[#141416] shadow-xs transition-colors`,
-          label: "text-[#141416]/80 font-bold",
-          input: "text-[#141416] font-medium",
-          errorMessage: "text-[#CC3A63] text-xs font-bold mt-1",
+          inputWrapper: `bg-[#F4F6F8] border ${isInvalidEmail ? "border-[#C2352B] ring-1 ring-[#C2352B]" : "border-[#1A2133]/15 hover:border-[#2D4FD6] focus-within:border-[#2D4FD6]"} text-[#1A2133] shadow-xs transition-colors`,
+          label: "text-[#1A2133]/80 font-semibold",
+          input: "text-[#1A2133] font-medium",
+          errorMessage: "text-[#C2352B] text-xs font-semibold mt-1",
         }}
       />
       <Textarea
@@ -143,18 +143,18 @@ export const Form = () => {
         onChange={(e) => setMessage(e.target.value)}
         errorMessage={isInvalidMessage ? "Please enter a message" : ""}
         classNames={{
-          inputWrapper: `bg-white/90 border ${isInvalidMessage ? "border-[#CC3A63] ring-1 ring-[#CC3A63]" : "border-[#141416]/15 hover:border-[#CC3A63] focus-within:border-[#CC3A63]"} text-[#141416] shadow-xs transition-colors`,
-          label: "text-[#141416]/80 font-bold",
-          input: "text-[#141416] font-medium",
-          errorMessage: "text-[#CC3A63] text-xs font-bold mt-1",
+          inputWrapper: `bg-[#F4F6F8] border ${isInvalidMessage ? "border-[#C2352B] ring-1 ring-[#C2352B]" : "border-[#1A2133]/15 hover:border-[#2D4FD6] focus-within:border-[#2D4FD6]"} text-[#1A2133] shadow-xs transition-colors`,
+          label: "text-[#1A2133]/80 font-semibold",
+          input: "text-[#1A2133] font-medium",
+          errorMessage: "text-[#C2352B] text-xs font-semibold mt-1",
         }}
       />
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 px-6 rounded-xl bg-[#141416] text-[#FFF7EB] font-black text-sm tracking-wide shadow-lg bento-btn-poppy hover:bg-[#CC3A63] transition-colors disabled:opacity-50"
+        className="w-full py-3.5 px-6 rounded-full bg-[#2D4FD6] text-white font-semibold text-[15px] hover:bg-[#1A2133] transition-colors disabled:opacity-50"
       >
-        {isSubmitting ? "Sending..." : "Send Message →"}
+        {isSubmitting ? "Sending..." : "Send Message"}
       </button>
     </form>
   );

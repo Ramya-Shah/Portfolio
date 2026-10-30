@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Providers from "./providers";
 import { NavbarSection } from "./components/ui/Navbar";
-const inter = Inter({ subsets: ["latin"] });
+import { display, body } from "./fonts";
 import "./globals.css";
 import FlareCursor from "./components/cursor";
 import { GoogleAnalytics } from '@next/third-parties/google'
@@ -21,13 +20,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="light" style={{ backgroundColor: "#FCFAF6", colorScheme: "light" }}>
+    <html lang="en" className={`light ${display.variable} ${body.variable}`} style={{ backgroundColor: "#F4F6F8", colorScheme: "light" }}>
       <body
-        className={`${inter.className} bg-[#FCFAF6] text-[#141416] min-h-screen selection:bg-[#CC3A63] selection:text-white`}
-        style={{ backgroundColor: "#FCFAF6", color: "#141416", colorScheme: "light" }}
+        className={`${body.className} bg-[#F4F6F8] text-[#1A2133] min-h-screen selection:bg-[#2D4FD6] selection:text-white`}
+        style={{ backgroundColor: "#F4F6F8", color: "#1A2133", colorScheme: "light" }}
       >
         <FlareCursor></FlareCursor>
-        <div className="text-[#141416] bg-[#FCFAF6] min-h-screen selection:bg-[#CC3A63] selection:text-white">
+        <div className="text-[#1A2133] bg-[#F4F6F8] min-h-screen">
           <NavbarSection />
           <Providers>
             {children}
