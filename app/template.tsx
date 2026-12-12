@@ -1,13 +1,16 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
+// Slide-in only: content stays visible in the server HTML (no opacity:0),
+// so the largest paint doesn't wait for JavaScript to hydrate.
 export default function Template({ children }: { children: React.ReactNode }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ y: 20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ ease: 'easeInOut', duration: 0.5 }}
+      initial={reduce ? false : { y: 12 }}
+      animate={{ y: 0 }}
+      transition={{ ease: 'easeOut', duration: 0.4 }}
     >
       {children}
     </motion.div>
