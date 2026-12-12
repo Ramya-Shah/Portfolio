@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Recruiters and hiring engineers for software engineering roles: backend, distributed systems and AI infrastructure. They arrive from a resume, LinkedIn or an application link, usually skim on a laptop between other candidates, and decide whether Ramya is worth an interview. Engineers who look closer open the live demos and GitHub repos.
+Recruiters and hiring engineers for engineering roles: AI agents, forward deployed engineering, backend, distributed systems and AI infrastructure. They arrive from a resume, LinkedIn or an application link, usually skim on a laptop between other candidates, and decide whether Ramya is worth an interview. Engineers who look closer open the live demos and GitHub repos.
 
 ## Product Purpose
 
@@ -16,7 +16,15 @@ Ramya Shah's personal portfolio. It shows that he builds and ships working syste
 
 ## Positioning
 
-Software Engineer (backend, distributed systems, AI-enabled infrastructure). The difference is evidence: most projects are live and linked, with measured numbers from load tests and real data, plus production work at Meesho and Markit.
+Forward Deployed Engineer (AI Agents) at Prodigal, building voice and text AI agents for lending and collections (joining December 2026). Before that: Business Analyst at Meesho (2026) and Founding Software Engineer at a digital marketing startup (2025). The difference is evidence: most projects are live and linked, with measured numbers from load tests and real data.
+
+- Prodigal start date is 28 Dec 2026, or 21 Dec if HR confirms. The GitHub profile README already shows Prodigal (12 Dec 2026).
+- The Meesho title is Business Analyst. Never present it as software engineering employment, and never present project metrics as Meesho production numbers.
+- Show the startup as "Digital Marketing Startup", without its name.
+
+## Pending Content Update
+
+The live site still shows Meesho as the current job (role line in `app/components/BentoDashboard.tsx`, bio in `app/utils/whoAmIData.ts`, `app/utils/experienceData.ts`), names the startup "Markit Solutions LLP" in `experienceData.ts`, and shows DSA as "500+ (250+ LeetCode)" in `app/utils/educationList.ts`; the master profile now says 1,000+ and 500+. The structured data in `app/site.ts` has `worksFor: Meesho` with `jobTitle: Software Engineer`, which breaks the Meesho title rule. Ramya chose to leave the site as is for now (12 Dec 2026); update all of these together, with his approval on the new copy.
 
 ## Operating Context
 
@@ -33,7 +41,7 @@ Visited from resumes, LinkedIn and job applications. Next.js 14 app router site 
 
 ## Brand Commitments
 
-- Name: Ramya Shah. Introduced as Software Engineer.
+- Name: Ramya Shah. The site currently introduces him as Software Engineer; the new title is Forward Deployed Engineer (AI Agents) at Prodigal. Ask Ramya which one the site should lead with when the content update happens.
 - Must read as professional and easy to skim; plain or template-looking is a failure.
 - Rejected by the user (do not repeat): a dark green-black editorial look; playful laptop-sticker styling; a cluttered drum-machine look; an engineering-drawing look (drafting grid, zone letters, title blocks), which was scrapped as ugly. The robot illustration (`public/profile.jpg`) was removed as unprofessional; there is no real photo.
 - Liked by the user: the component-datasheet direction (precise, measured, professional) and the earlier blue-on-white redesign on branch `redesign-cobalt`.
