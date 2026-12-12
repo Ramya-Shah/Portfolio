@@ -20,13 +20,15 @@ Software Engineer (backend, distributed systems, AI-enabled infrastructure). The
 
 ## Operating Context
 
-Visited from resumes, LinkedIn and job applications. Next.js 14 app router site (Tailwind, NextUI, framer-motion) deployed on Vercel from GitHub `Ramya-Shah/Portfolio`, branch `main`. Pages: About (home), Projects (filterable catalog), Contact (form posting to `/api/contact`). Current redesign scope: the home page.
+Visited from resumes, LinkedIn and job applications. Next.js 14 app router site (Tailwind, NextUI, framer-motion) deployed on Vercel from GitHub `Ramya-Shah/Portfolio`, branch `main`, at https://ramya.is-a.dev (`ramya-umber.vercel.app` 308-redirects there). Pages: About (home), Projects (filterable catalog), Contact (form posting to `/api/contact`). Current redesign scope: the home page.
 
 ## Capabilities and Constraints
 
 - Content lives in `app/utils` (projectList, experienceData, educationList, whoAmIData, contactData) and in page components.
 - All current wording is binding: headings, bio, project and experience text stay as written. Ask before changing any copy.
-- Facts must match the master profile: CPI is 8.6; no invented users, metrics or claims.
+- Facts must match the master profile (`D:\Download\planner\resume\Ramya_Shah_Master_Profile.md`; the repo's `Ramya_Shah_Updated_Profile.md` is an older copy): CPI is 8.6; no invented users, metrics or claims.
+- SEO settings (page titles, descriptions, canonical URLs, Person structured data) live in `app/site.ts`; the share image is `app/opengraph-image.tsx`. Each new page exports metadata through `pageMetadata()`.
+- `public/googleaf951d4f335e033e.html` is the Google Search Console verification file. Never delete it.
 - The home page shows the intro first, then both projects and experience.
 
 ## Brand Commitments
